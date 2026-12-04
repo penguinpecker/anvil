@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-void: #050507;
+  --color-shell: #0D0E12;
+  --color-core: #12141A;
+  --color-ember: #FF6B2B;
+  --color-ember-bright: #FF834D;
+  --color-jade: #28D18C;
+  --color-ink: #F2F4F8;
+  --color-muted: #8E97A8;
+}
+
+:root {
+  color-scheme: dark;
+  --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html, body {
+  font-family: var(--font-sans);
+  background-color: #050507;
+  color: #F2F4F8;
+  caret-color: #FF6B2B;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Machined Double-Bezel enclosure (outer shell + concentric inner specular core) */
+.bezel-outer {
+  border-radius: 28px;
+  padding: 6px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.02) 100%);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.bezel-inner {
+  border-radius: 22px;
+  background: linear-gradient(180deg, #12141A 0%, #0C0D11 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Tactile magnetic press physics */
+.btn-magnetic {
+  transition: transform 220ms var(--ease-out-expo), background-color 220ms var(--ease-fluid), border-color 220ms var(--ease-fluid), color 220ms var(--ease-fluid);
+}
+.btn-magnetic:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Animated kinetic energy conduits */
+@keyframes conduit-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.conduit-active {
+  stroke-dasharray: 8 10;
+  animation: conduit-flow 0.9s linear infinite;
+}
+
+/* Themed browser surfaces */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050507;
+}
+::-webkit-scrollbar-thumb {
+  background: #232732;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #363C4C;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid #FF6B2B;
+  outline-offset: 2px;
+}
